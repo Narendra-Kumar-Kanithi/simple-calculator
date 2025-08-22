@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 50px;
+    }
+    .calculator {
+      display: inline-block;
+      padding: 20px;
+      border: 2px solid #333;
+      border-radius: 10px;
+      box-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+    }
+    input[type="number"], input[readonly] {
+      width: 150px;
+      padding: 8px;
+      margin: 8px;
+      border: 1px solid #555;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+    .buttons button {
+      padding: 10px 15px;
+      margin: 5px;
+      font-size: 18px;
+      cursor: pointer;
+      border: none;
+      border-radius: 5px;
+      background: #007BFF;
+      color: white;
+      transition: 0.3s;
+    }
+    .buttons button:hover {
+      background: #0056b3;
+    }
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <div>
+      <label>a: </label>
+      <input type="number" id="a" placeholder="Enter number a">
+    </div>
+    <div>
+      <label>b: </label>
+      <input type="number" id="b" placeholder="Enter number b">
+    </div>
+    <div>
+      <label>Result: </label>
+      <input type="text" id="result" readonly>
+    </div>
+    <div class="buttons">
+      <button onclick="calculate('+')">+</button>
+      <button onclick="calculate('-')">-</button>
+      <button onclick="calculate('*')">*</button>
+     <button onclick="calculate('%')">%</button>
+      <button onclick="calculate('/')">/</button>
+      
+    </div>
+  </div>
+
+  <script>
+    function calculate(op) {
+      let a = parseFloat(document.getElementById("a").value);
+      let b = parseFloat(document.getElementById("b").value);
+      let res = "";
+
+      if (isNaN(a) || isNaN(b)) {
+        res = "Enter valid numbers!";
+      } else {
+        switch(op) {
+          case '+': res = a + b; break;
+          case '-': res = a - b; break;
+          case '*': res = a * b; break;
+          case '%': res = a % b; break;
+          case '/': res = b !== 0 ? (a / b) : "Cannot divide by 0"; break;
+          
+        }
+      }
+      document.getElementById("result").value = res;
+    }
+  </script>
+</body>
+</html>
